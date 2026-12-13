@@ -451,14 +451,22 @@ class PenguinModAPIProjects {
         );
 
         const blob = new Uint8Array(json.project.data);
-        const packedAssets = [];
-        for (const asset of json.assets) {
-            const uint8 = new Uint8Array(asset.buffer.data);
-            packedAssets.push({
-                id: asset.id,
-                buffer: uint8.buffer,
-            });
-        }
+        const packedAssets = json.isUrls
+            ? await Promise.all(
+                  json.assets.map((asset) =>
+                      fetch(asset.url)
+                          .then((res) => res.arrayBuffer())
+                          .then((buffer) => ({
+                              id: asset.id,
+                              buffer: buffer,
+                          })),
+                  ),
+              )
+            : json.assets.map((asset) => ({
+                  id: asset.id,
+                  buffer: new Uint8Array(asset.buffer.data).buffer,
+              }));
+
         return pmp_protobuf.protobufToPMP(blob, packedAssets);
     }
 

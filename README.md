@@ -101,6 +101,7 @@ PenguinModClient.users.createAccount("MyRobot1", "a_super_safe_password", null, 
 ```
 
 ## Example
+TODO: This list is missing a lot of endpoints and we might want to move some long output types into their own interfaces
 
 ```js
 const { PenguinModAPI } = require("../index");
@@ -133,8 +134,6 @@ PenguinModClient.users.getCustomization("PenguinMod").then(console.log).catch(co
 PenguinModClient.projects.canUploadProjects().then(console.log).catch(console.log); // boolean
 PenguinModClient.projects.canViewProjects().then(console.log).catch(console.log); // boolean
 PenguinModClient.projects.getProjects().then(console.log).catch(console.log); // [{...}], array of projects
-PenguinModClient.projects.getLoves("sigma").then(console.log).catch(console.log); // number
-PenguinModClient.projects.getVotes("sigma").then(console.log).catch(console.log); // number
 PenguinModClient.projects.getUserState("sigma").then(console.log).catch(console.log); // { hasLoved:boolean, hasVoted:boolean }
 PenguinModClient.projects.getProjectMeta("sigma").then(console.log).catch(console.log); // Project
 PenguinModClient.projects.getProjectThumbnail("sigma").then(console.log).catch(console.log); // ArrayBuffer
@@ -142,7 +141,6 @@ PenguinModClient.projects.getProjectFile("sigma").then(console.log).catch(consol
 
 // SIGN IN ONLY!
 // misc endpoints
-PenguinModClient.misc.getLastPolicyRead().then(console.log).catch(console.log); // {TOS:number, guidelines:number, privacyPolicy:number}
 PenguinModClient.misc.markGuidelinesAsRead().catch(console.log); // void
 PenguinModClient.misc.markTOSAsRead().catch(console.log); // void
 PenguinModClient.misc.markPrivacyPolicyAsRead().catch(console.log); // void
@@ -160,7 +158,6 @@ PenguinModClient.users.filloutSafetyDetails("01-01-2000", "US").then(console.log
 PenguinModClient.users.logout().catch(console.log); // void
 PenguinModClient.users.changeUsername("SuperGuy3333").catch(console.log); // void
 PenguinModClient.users.followUser("PenguinMod").catch(console.log); // void
-PenguinModClient.users.getFollowerCount("PenguinMod").then(console.log).catch(console.log); // number
 PenguinModClient.users.getFollowers("PenguinMod").then(console.log).catch(console.log); // Array<StubUser>
 PenguinModClient.users.isFollowing("JeremyGamer13", "PenguinMod").then(console.log).catch(console.log); // boolean
 PenguinModClient.users.sendVerifyEmail().catch(console.log); // void
@@ -176,8 +173,7 @@ PenguinModClient.users.markMessageAsRead("01JXQYAJF425G60QK1ENH7RQY0").catch(con
 PenguinModClient.users.setPFP(arraybuffer).catch(console.log); // void
 
 // projects endpoints
-PenguinModClient.projects.hasLoved("sigma").then(console.log).catch(console.log); // boolean
-PenguinModClient.projects.hasVoted("sigma").then(console.log).catch(console.log); // boolean
+// TODO: list here
 
 // ADMIN ONLY!
 // misc endpoints
@@ -202,15 +198,12 @@ PenguinModClient.users.assignPosition("PenguinMod", true, true).catch(console.lo
 PenguinModClient.users.setBadges("PenguinMod", ["donator"]).catch(console.log); // void
 PenguinModClient.users.setBadgesMultiple(["PenguinMod", "JeremyGamer13"], ["donator"]).catch(console.log); // void
 PenguinModClient.users.deleteAccount("PenguinModEvilEdition", "Too Evil").catch(console.log); // void
-PenguinModClient.users.deleteAllEmails().catch(console.log); // void
 PenguinModClient.users.getAdmins().then(console.log).catch(console.log); // Array<StubUser>
 PenguinModClient.users.getMods().then(console.log).catch(console.log); // Array<StubUser>
 PenguinModClient.users.getAllAccountsWithIP("0:0:0:0:0:0:0:1").then(console.log).catch(console.log); // Array<PenguinModTypes.StubUser>
 PenguinModClient.users.getAllIPs("PenguinMod").then(console.log).catch(console.log); // Array<PenguinModTypes.IPAddress>
 PenguinModClient.users.getEmail("PenguinMod").then(console.log).catch(console.log); // string
 PenguinModClient.users.getWorstOffenders().then(console.log).catch(console.log); // any
-PenguinModClient.users.isAdmin("PenguinMod").then(console.log).catch(console.log); // boolean
-PenguinModClient.users.isMod("PenguinMod").then(console.log).catch(console.log); // boolean
 PenguinModClient.users.verifyFollowers("poopyguy3").catch(console.log); // void
 PenguinModClient.users.toggleAccountCreation(false).catch(console.log); // void
 

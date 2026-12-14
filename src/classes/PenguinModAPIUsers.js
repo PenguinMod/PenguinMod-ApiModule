@@ -159,23 +159,6 @@ class PenguinModAPIUsers {
         );
     }
     /**
-     * Gets the amount of followers a user has.
-     * @link https://projects.penguinmod.com/api/v1/users/meta/getfollowercount
-     * @param {string} username The username of the user you want to check followers for.
-     * @throws {PenguinModAPIError}
-     * @returns {Promise<number>}
-     */
-    async getFollowerCount(username) {
-        const url = `${this._parent.apiUrl}/v1/users/meta/getfollowercount?username=${encodeURIComponent(username)}`;
-        const followers = await utils.doBasicRequest(
-            url,
-            null,
-            this._parent,
-            utils.RequestType.JSON,
-        );
-        return followers.count;
-    }
-    /**
      * Gets the followers a user has.
      * @link https://projects.penguinmod.com/api/v1/users/meta/getfollowers
      * @param {string} username The username of the user you want to check followers for.
@@ -1686,32 +1669,6 @@ class PenguinModAPIUsers {
             utils.RequestType.None,
         );
     }
-    /**
-     * Forgets any sent emails. Meant for debugging. Probably don't use this.
-     * Requires token.
-     * Only accessible on admin accounts.
-     * @link https://projects.penguinmod.com/api/v1/users/deleteallemails
-     * @throws {PenguinModAPIError}
-     * @returns {Promise<null>}
-     */
-    async deleteAllEmails() {
-        const url = `${this._parent.apiUrl}/v1/users/deleteallemails`;
-        utils.assert(
-            !!this._parent.token,
-            url,
-            "Reauthenticate",
-            "No token is registered.",
-        );
-        await utils.doBasicRequest(
-            url,
-            {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-            },
-            this._parent,
-            utils.RequestType.None,
-        );
-    }
 
     /**
      * Gets all admins on the server.
@@ -1843,13 +1800,13 @@ class PenguinModAPIUsers {
      * For debugging MongoDB. Gets pipeline requests that take the longest (when it's enabled).
      * Requires token.
      * Only accessible on admin accounts.
-     * @link https://projects.penguinmod.com/api/v1/users/getworstoffenders
+     * @link https://projects.penguinmod.com/api/v1/users/perfgetworstoffenders
      * @param {number?} page Which page of messages to look at. If not provided, page will be 0.
      * @throws {PenguinModAPIError}
      * @returns {Promise<any>}
      */
     async getWorstOffenders(page = 0) {
-        const url = `${this._parent.apiUrl}/v1/users/getworstoffenders?page=${encodeURIComponent(page)}`;
+        const url = `${this._parent.apiUrl}/v1/users/perfgetworstoffenders?page=${encodeURIComponent(page)}`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -1863,41 +1820,6 @@ class PenguinModAPIUsers {
             utils.RequestType.JSON,
         );
         return data.items;
-    }
-
-    /**
-     * Checks if a user is an admin
-     * @link https://projects.penguinmod.com/api/v1/users/isadmin
-     * @param {string} target Which user to check
-     * @throws {PenguinModAPIError}
-     * @returns {Promise<boolean>}
-     */
-    async isAdmin(target) {
-        const url = `${this._parent.apiUrl}/v1/users/isadmin?target=${encodeURIComponent(target)}`;
-        const data = await utils.doBasicRequest(
-            url,
-            null,
-            this._parent,
-            utils.RequestType.JSON,
-        );
-        return data.isAdmin;
-    }
-    /**
-     * Checks if a user is a mod
-     * @link https://projects.penguinmod.com/api/v1/users/ismod
-     * @param {string} target Which user to check
-     * @throws {PenguinModAPIError}
-     * @returns {Promise<boolean>}
-     */
-    async isMod(target) {
-        const url = `${this._parent.apiUrl}/v1/users/ismod?target=${encodeURIComponent(target)}`;
-        const data = await utils.doBasicRequest(
-            url,
-            null,
-            this._parent,
-            utils.RequestType.JSON,
-        );
-        return data.isMod;
     }
 
     /**

@@ -50,46 +50,6 @@ class PenguinModAPIProjects {
         );
         return json.viewing !== false;
     }
-    /**
-     * Gets the amount of loves (likes) a project has.
-     * @link https://projects.penguinmod.com/api/v1/projects/getLoves
-     * @param {string} projectId The project to get loves for.
-     * @throws {PenguinModAPIError} Commonly throws if the project ID is invalid or no project was found.
-     * @returns {Promise<number>} The amount of loves (likes) the project has.
-     */
-    async getLoves(projectId) {
-        try {
-            const json = await utils.doBasicRequest(
-                `${this._parent.apiUrl}/v1/projects/getLoves?projectID=${encodeURIComponent(projectId)}`,
-                null,
-                this._parent,
-                utils.RequestType.JSON,
-            );
-            return json.loves;
-        } catch (err) {
-            throw err;
-        }
-    }
-    /**
-     * Gets the amount of votes a project has.
-     * @link https://projects.penguinmod.com/api/v1/projects/getVotes
-     * @param {string} projectId The project to get votes for.
-     * @throws {PenguinModAPIError} Commonly throws if the project ID is invalid or no project was found.
-     * @returns {Promise<number>} The amount of votes the project has.
-     */
-    async getVotes(projectId) {
-        try {
-            const json = await utils.doBasicRequest(
-                `${this._parent.apiUrl}/v1/projects/getVotes?projectID=${encodeURIComponent(projectId)}`,
-                null,
-                this._parent,
-                utils.RequestType.JSON,
-            );
-            return json.votes;
-        } catch (err) {
-            throw err;
-        }
-    }
 
     /**
      * Gets a list of all projects uploaded by ranked users on the site.
@@ -171,62 +131,6 @@ class PenguinModAPIProjects {
                 utils.RequestType.JSON,
             );
             return json;
-        } catch (err) {
-            throw err;
-        }
-    }
-    /**
-     * Returns whether or not you have loved (liked) a project.
-     * Requires token.
-     * @link https://projects.penguinmod.com/api/v1/projects/hasLoved
-     * @param {string} projectId The project to check.
-     * @throws {PenguinModAPIError} Commonly throws if the project ID is invalid or no project was found.
-     * @returns {Promise<boolean>}
-     */
-    async hasLoved(projectId) {
-        const url = `${this._parent.apiUrl}/v1/projects/hasLoved?projectID=${encodeURIComponent(projectId)}`;
-        utils.assert(
-            !!this._parent.token,
-            url,
-            "Reauthenticate",
-            "No token is registered.",
-        );
-        try {
-            const json = await utils.doBasicRequest(
-                url,
-                null,
-                this._parent,
-                utils.RequestType.JSON,
-            );
-            return json.hasLoved;
-        } catch (err) {
-            throw err;
-        }
-    }
-    /**
-     * Returns whether or not you have voted for a project.
-     * Requires token.
-     * @link https://projects.penguinmod.com/api/v1/projects/hasVoted
-     * @param {string} projectId The project to check.
-     * @throws {PenguinModAPIError} Commonly throws if the project ID is invalid or no project was found.
-     * @returns {Promise<boolean>}
-     */
-    async hasVoted(projectId) {
-        const url = `${this._parent.apiUrl}/v1/projects/hasVoted?projectID=${encodeURIComponent(projectId)}`;
-        utils.assert(
-            !!this._parent.token,
-            url,
-            "Reauthenticate",
-            "No token is registered.",
-        );
-        try {
-            const json = await utils.doBasicRequest(
-                url,
-                null,
-                this._parent,
-                utils.RequestType.JSON,
-            );
-            return json.hasVoted;
         } catch (err) {
             throw err;
         }
@@ -964,22 +868,6 @@ class PenguinModAPIProjects {
      */
     async getRandomProjects(n = 1) {
         const url = `${this._parent.apiUrl}/v1/projects/getrandomproject?n=${n}`;
-        return await utils.doBasicRequest(
-            url,
-            null,
-            this._parent,
-            utils.RequestType.JSON,
-        );
-    }
-
-    /**
-     * Get the featured projects.
-     * @param {number} page The page to fetch. Defaults to 0.
-     * @throws {PenguinModAPIError}
-     * @returns {Promise<Array<PenguinModTypes.Project>>}
-     */
-    async getFeaturedProjects(page = 0) {
-        const url = `${this._parent.apiUrl}/v1/projects/getfeaturedprojects?page=${page}`;
         return await utils.doBasicRequest(
             url,
             null,

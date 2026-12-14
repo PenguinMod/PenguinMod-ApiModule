@@ -31,34 +31,6 @@ class PenguinModAPIUsers {
     }
 
     /**
-     * Returns the ID of a user by their username.
-     * @link https://projects.penguinmod.com/api/v1/users/getid
-     * @param {string} username The username of the user you want to get the ID of.
-     * @throws {PenguinModAPIError}
-     * @returns {Promise<string|null>} The ID of the user, or null if not found.
-     */
-    async getId(username) {
-        try {
-            const json = await utils.doBasicRequest(
-                `${this._parent.apiUrl}/v1/users/getid?username=${encodeURIComponent(username)}`,
-                null,
-                this._parent,
-                utils.RequestType.JSON,
-            );
-            return json.id;
-        } catch (err) {
-            if (
-                err &&
-                err instanceof PenguinModAPIError &&
-                err.data &&
-                err.data.error === "UserNotFound"
-            ) {
-                return null;
-            }
-            throw err;
-        }
-    }
-    /**
      * Returns the username of a user by their ID.
      * @link https://projects.penguinmod.com/api/v1/users/getusername
      * @param {string} id The ID of the user you want to get the username of.
@@ -648,23 +620,6 @@ class PenguinModAPIUsers {
 
         return exists;
     }
-    /**
-     * Check if a user is banned
-     * @link https://projects.penguinmod.com/api/v1/users/isBanned
-     * @param {string} username The user's username
-     * @throws {PenguinModAPIError}
-     * @returns {Promise<boolean>}
-     */
-    async isBanned(username) {
-        const url = `${this._parent.apiUrl}/v1/users/isBanned?username=${encodeURIComponent(username)}`;
-        const data = await utils.doBasicRequest(
-            url,
-            null,
-            this._parent,
-            utils.RequestType.JSON,
-        );
-        return data.isBanned;
-    }
 
     /**
      * Get your info.
@@ -1109,24 +1064,6 @@ class PenguinModAPIUsers {
         );
         return login.token;
     }
-    /**
-     * Verifies that a token results in a valid login.
-     * Usually it's best to just use the token for the action you want to perform and see if the request fails, so you don't need to request the API twice.
-     * @link https://projects.penguinmod.com/api/v1/users/tokenlogin
-     * @param {string} token The token to use.
-     * @throws {PenguinModAPIError} Will throw if the login is invalid.
-     * @returns {Promise<null>}
-     */
-    async tokenLogin(token) {
-        // TODO: this should probably be changed to not take a token and instead use _parent.token
-        const url = `${this._parent.apiUrl}/v1/users/tokenlogin?token=${encodeURIComponent(token)}`;
-        await utils.doBasicRequest(
-            url,
-            null,
-            this._parent,
-            utils.RequestType.None,
-        );
-    }
 
     /**
      * Returns the amount of projects a specific user has uploaded.
@@ -1150,23 +1087,6 @@ class PenguinModAPIUsers {
             utils.RequestType.JSON,
         );
         return data.count;
-    }
-    /**
-     * Gets a specific user's badges.
-     * @link https://projects.penguinmod.com/api/v1/users/getBadges
-     * @param {string} username The user to check.
-     * @throws {PenguinModAPIError}
-     * @returns {Promise<Array<string>>}
-     */
-    async getBadges(username) {
-        const url = `${this._parent.apiUrl}/v1/users/getBadges?username=${encodeURIComponent(username)}`;
-        const data = await utils.doBasicRequest(
-            url,
-            null,
-            this._parent,
-            utils.RequestType.JSON,
-        );
-        return data.badges;
     }
 
     /**

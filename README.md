@@ -118,19 +118,15 @@ PenguinModClient.misc.getStats().then(console.log).catch(console.log);
 PenguinModClient.misc.getLastPolicyUpdate().then(console.log).catch(console.log); // {TOS:number, guidelines:number, privacyPolicy:number}
 
 // users endpoints
-PenguinModClient.users.getId("PenguinMod").then(console.log).catch(console.log); // string
 PenguinModClient.users.getUsername("01JPZVED48ZT6H4VVMBZT6V2PE").then(console.log).catch(console.log); // string
 PenguinModClient.users.getPFP("PenguinMod").then(console.log).catch(console.log); // Uint8Array
 PenguinModClient.users.getProfile("PenguinMod").then(console.log).catch(console.log); // Profile
 PenguinModClient.users.userExists("PenguinMod").then(console.log).catch(console.log); // boolean
 PenguinModClient.users.createAccount("MyRobot1", "a_super_safe_password", "cloudflare captcha token here", "01-01-2000", "US").then(console.log).catch(console.log); // string, returns the token for the new account
 PenguinModClient.users.passwordLogin("PenguinMod", "totally_our_password", "cloudflare captcha token here").then(console.log).catch(console.log); // string, a new token to use
-PenguinModClient.users.tokenLogin("an_account_token_here").catch(console.log); // void
 PenguinModClient.users.getProjectCountOfUser("PenguinMod").then(console.log).catch(console.log); // number
-PenguinModClient.users.getBadges("PenguinMod").then(console.log).catch(console.log); // Array<string>
 PenguinModClient.users.resetPassword("exampleemail@example.com", "email state", "NewSecurePassword1234!").catch(console.log); // void
 PenguinModClient.users.sendResetPasswordEmail("exampleemail@example.com", "cloudflare captcha token here").catch(console.log); // void
-PenguinModClient.users.isBanned("PenguinMod").then(console.log).catch(console.log); // boolean
 PenguinModClient.users.getCustomization("PenguinMod").then(console.log).catch(console.log); // {} arbitrary object
 
 // projects endpoints

@@ -82,7 +82,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     target: targetUsername,
                     active: !shouldUnblock,
                 }),
@@ -100,9 +99,13 @@ class PenguinModAPIUsers {
      * @returns {Promise<boolean|null>} If blocking or not, null if not found
      */
     async hasBlocked(username) {
-        const token = this._parent.token;
-        const url = `${this._parent.apiUrl}/v1/users/hasblocked?target=${encodeURIComponent(username)}&token=${encodeURIComponent(token)}`;
-        utils.assert(!!token, url, "Reauthenticate", "No token is registered.");
+        const url = `${this._parent.apiUrl}/v1/users/hasblocked?target=${encodeURIComponent(username)}`; 
+        utils.assert(
+            !!this._parent.token,
+            url,
+            "Reauthenticate",
+            "No token is registered.",
+        );
         try {
             const json = await utils.doBasicRequest(
                 url,
@@ -147,7 +150,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     target: targetUsername,
                     toggle: !shouldUnfollow,
                 }),
@@ -217,7 +219,7 @@ class PenguinModAPIUsers {
      * @returns {Promise<Array<PenguinModTypes.FeedItem>>}
      */
     async getMyFeed() {
-        const url = `${this._parent.apiUrl}/v1/users/getmyfeed?token=${encodeURIComponent(this._parent.token)}`;
+        const url = `${this._parent.apiUrl}/v1/users/getmyfeed`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -273,7 +275,7 @@ class PenguinModAPIUsers {
 
     /**
      * Get the profile of a user.
-     * Token is optional. If the user has a private account, it can be viewed only if they allow followees to view and they're following you, or if you're a mod/admin.
+     * When logged in, if the user has a private account, it can be viewed only if they allow followees to view and they're following you, or if you're a mod/admin.
      * @link https://projects.penguinmod.com/api/v1/users/profile
      * @param {string} username Username of the target.
      * @throws {PenguinModAPIError}
@@ -281,10 +283,8 @@ class PenguinModAPIUsers {
      */
     async getProfile(username) {
         try {
-            const has_token = !!this._parent.token;
-            const token_str = has_token ? `&token=${this._parent.token}` : "";
             const json = await utils.doBasicRequest(
-                `${this._parent.apiUrl}/v1/users/profile?target=${encodeURIComponent(username)}${token_str}`,
+                `${this._parent.apiUrl}/v1/users/profile?target=${encodeURIComponent(username)}`,
                 null,
                 this._parent,
                 utils.RequestType.JSON,
@@ -323,9 +323,6 @@ class PenguinModAPIUsers {
             {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    token: this._parent.token,
-                }),
             },
             this._parent,
             utils.RequestType.None,
@@ -372,7 +369,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     email,
                 }),
             },
@@ -403,7 +399,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     bio,
                 }),
             },
@@ -435,7 +430,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     target,
                     bio,
                 }),
@@ -468,7 +462,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     project: projectId,
                     title: featuredTitle,
                 }),
@@ -502,7 +495,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     target: target,
                     project: projectId,
                     title: featuredTitle,
@@ -536,7 +528,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     customization: customJson,
                     target: modTarget,
                 }),
@@ -569,7 +560,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     target,
                     toggle: !isDisabled,
                 }),
@@ -629,7 +619,7 @@ class PenguinModAPIUsers {
      * @returns {Promise<PenguinModTypes.UserIdentity>}
      */
     async getInfo() {
-        const url = `${this._parent.apiUrl}/v1/users/userfromcode?token=${this._parent.token}`;
+        const url = `${this._parent.apiUrl}/v1/users/userfromcode`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -696,7 +686,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     old_password,
                     new_password,
                 }),
@@ -745,7 +734,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     newUsername,
                 }),
             },
@@ -778,7 +766,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     target,
                     newUsername,
                 }),
@@ -997,7 +984,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     birthday,
                     country,
                 }),
@@ -1027,9 +1013,6 @@ class PenguinModAPIUsers {
             {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    token: this._parent.token,
-                }),
             },
             this._parent,
             utils.RequestType.None,
@@ -1163,9 +1146,6 @@ class PenguinModAPIUsers {
             {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    token: this._parent.token,
-                }),
             },
             this._parent,
             utils.RequestType.None,
@@ -1197,7 +1177,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     privateProfile: makePrivate,
                     privateToFollowing: makePrivateToFollowing,
                 }),
@@ -1215,8 +1194,7 @@ class PenguinModAPIUsers {
      * @returns {Promise<Array<PenguinModTypes.Message>>}
      */
     async getMessages(page) {
-        const token = this._parent.token;
-        const url = `${this._parent.apiUrl}/v1/users/getmessages?token=${encodeURIComponent(token)}&page=${page}`;
+        const url = `${this._parent.apiUrl}/v1/users/getmessages?page=${page}`;
         const data = await utils.doBasicRequest(
             url,
             null,
@@ -1233,8 +1211,7 @@ class PenguinModAPIUsers {
      * @returns {Promise<Array<PenguinModTypes.Message>>}
      */
     async getUnreadMessages(page) {
-        const token = this._parent.token;
-        const url = `${this._parent.apiUrl}/v1/users/getunreadmessages?token=${encodeURIComponent(token)}&page=${page}`;
+        const url = `${this._parent.apiUrl}/v1/users/getunreadmessages?page=${page}`;
         const data = await utils.doBasicRequest(
             url,
             null,
@@ -1251,7 +1228,7 @@ class PenguinModAPIUsers {
      * @returns {Promise<number>}
      */
     async getMessageCount() {
-        const url = `${this._parent.apiUrl}/v1/users/getmessagecount?token=${encodeURIComponent(this._parent.token)}`;
+        const url = `${this._parent.apiUrl}/v1/users/getmessagecount`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -1274,7 +1251,7 @@ class PenguinModAPIUsers {
      * @returns {Promise<number>}
      */
     async getUnreadMessageCount() {
-        const url = `${this._parent.apiUrl}/v1/users/getunreadmessagecount?token=${encodeURIComponent(this._parent.token)}`;
+        const url = `${this._parent.apiUrl}/v1/users/getunreadmessagecount`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -1309,9 +1286,6 @@ class PenguinModAPIUsers {
             {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    token: this._parent.token,
-                }),
             },
             this._parent,
             utils.RequestType.None,
@@ -1339,7 +1313,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     messageID: id,
                 }),
             },
@@ -1358,7 +1331,7 @@ class PenguinModAPIUsers {
      * @returns {Promise<null>}
      */
     async setPFP(file) {
-        const url = `${this._parent.apiUrl}/v1/users/setpfp?token=${encodeURIComponent(this._parent.token)}`;
+        const url = `${this._parent.apiUrl}/v1/users/setpfp`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -1399,7 +1372,6 @@ class PenguinModAPIUsers {
         );
 
         const formData = new FormData();
-        formData.append("token", this._parent.token);
         formData.append("target", target);
         formData.append("picture", new Blob([file]));
 
@@ -1441,7 +1413,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     target: target,
                     reason: reason,
                     toggle: doUnban !== true,
@@ -1477,7 +1448,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     targetIP: targetIP,
                     toggle: doUnban !== true,
                 }),
@@ -1511,7 +1481,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     target: target,
                     toggle: doUnban !== true,
                 }),
@@ -1545,7 +1514,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     targetRegex,
                     toggle: doUnban !== true,
                 }),
@@ -1566,7 +1534,7 @@ class PenguinModAPIUsers {
      * @returns {Promise<Array<string>>} The list of usernames for accounts this user made.
      */
     async getAlts(target) {
-        const url = `${this._parent.apiUrl}/v1/users/getAlts?token=${encodeURIComponent(this._parent.token)}&target=${encodeURIComponent(target)}`;
+        const url = `${this._parent.apiUrl}/v1/users/getAlts?target=${encodeURIComponent(target)}`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -1607,7 +1575,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     target,
                     admin,
                     approver: moderator,
@@ -1643,7 +1610,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     target,
                     badges,
                 }),
@@ -1678,7 +1644,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     targets,
                     badges,
                     removing,
@@ -1713,7 +1678,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     target,
                     reason,
                 }),
@@ -1743,9 +1707,6 @@ class PenguinModAPIUsers {
             {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    token: this._parent.token,
-                }),
             },
             this._parent,
             utils.RequestType.None,
@@ -1761,7 +1722,7 @@ class PenguinModAPIUsers {
      * @returns {Promise<Array<PenguinModTypes.StubUser>>}
      */
     async getAdmins() {
-        const url = `${this._parent.apiUrl}/v1/users/getadmins?token=${encodeURIComponent(this._parent.token)}`;
+        const url = `${this._parent.apiUrl}/v1/users/getadmins`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -1785,7 +1746,7 @@ class PenguinModAPIUsers {
      * @returns {Promise<Array<PenguinModTypes.StubUser>>}
      */
     async getMods() {
-        const url = `${this._parent.apiUrl}/v1/users/getmods?token=${encodeURIComponent(this._parent.token)}`;
+        const url = `${this._parent.apiUrl}/v1/users/getmods`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -1811,7 +1772,7 @@ class PenguinModAPIUsers {
      * @returns {Promise<Array<PenguinModTypes.StubUser>>}
      */
     async getAllAccountsWithIP(target) {
-        const url = `${this._parent.apiUrl}/v1/users/getAllAccountsWithIP?token=${encodeURIComponent(this._parent.token)}&target=${encodeURIComponent(target)}`;
+        const url = `${this._parent.apiUrl}/v1/users/getAllAccountsWithIP?target=${encodeURIComponent(target)}`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -1836,7 +1797,7 @@ class PenguinModAPIUsers {
      * @returns {Promise<Array<PenguinModTypes.IPAddress>>}
      */
     async getAllIPsOf(target) {
-        const url = `${this._parent.apiUrl}/v1/users/getAllIPs?token=${encodeURIComponent(this._parent.token)}&target=${encodeURIComponent(target)}`;
+        const url = `${this._parent.apiUrl}/v1/users/getAllIPs?target=${encodeURIComponent(target)}`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -1862,7 +1823,7 @@ class PenguinModAPIUsers {
      * @returns {Promise<string|null>}
      */
     async getEmail(target) {
-        const url = `${this._parent.apiUrl}/v1/users/getemail?token=${encodeURIComponent(this._parent.token)}&target=${encodeURIComponent(target)}`;
+        const url = `${this._parent.apiUrl}/v1/users/getemail?target=${encodeURIComponent(target)}`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -1888,7 +1849,7 @@ class PenguinModAPIUsers {
      * @returns {Promise<any>}
      */
     async getWorstOffenders(page = 0) {
-        const url = `${this._parent.apiUrl}/v1/users/getworstoffenders?token=${encodeURIComponent(this._parent.token)}&page=${encodeURIComponent(page)}`;
+        const url = `${this._parent.apiUrl}/v1/users/getworstoffenders?page=${encodeURIComponent(page)}`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -1912,7 +1873,7 @@ class PenguinModAPIUsers {
      * @returns {Promise<boolean>}
      */
     async isAdmin(target) {
-        const url = `${this._parent.apiUrl}/v1/users/isadmin?token=${encodeURIComponent(this._parent.token)}&target=${encodeURIComponent(target)}`;
+        const url = `${this._parent.apiUrl}/v1/users/isadmin?target=${encodeURIComponent(target)}`;
         const data = await utils.doBasicRequest(
             url,
             null,
@@ -1929,7 +1890,7 @@ class PenguinModAPIUsers {
      * @returns {Promise<boolean>}
      */
     async isMod(target) {
-        const url = `${this._parent.apiUrl}/v1/users/ismod?token=${encodeURIComponent(this._parent.token)}&target=${encodeURIComponent(target)}`;
+        const url = `${this._parent.apiUrl}/v1/users/ismod?target=${encodeURIComponent(target)}`;
         const data = await utils.doBasicRequest(
             url,
             null,
@@ -1962,7 +1923,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     target,
                 }),
             },
@@ -1995,7 +1955,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     toggle,
                 }),
             },
@@ -2028,7 +1987,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     messageID: message,
                 }),
             },
@@ -2062,7 +2020,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     target: user,
                     message: content,
                     disputable,
@@ -2097,7 +2054,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     disputeID: message,
                     message: content,
                 }),
@@ -2130,7 +2086,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     messageID: message,
                     dispute: content,
                 }),
@@ -2180,7 +2135,6 @@ class PenguinModAPIUsers {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     method,
                 }),
             },
@@ -2200,7 +2154,7 @@ class PenguinModAPIUsers {
         // TODO: should we return a link or redirect ourselves? the reason for returning
         // a link is so the frontend may instead open an iframe instead of redirecting.
         // (this is a todo for all of these oauth methods)
-        const url = `${this._parent.apiUrl}/v1/users/addpasswordtooauth?method=${method}&token=${this._parent.token}`;
+        const url = `${this._parent.apiUrl}/v1/users/addpasswordtooauth?method=${method}`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -2252,7 +2206,7 @@ class PenguinModAPIUsers {
      * @returns {string} URL that should be redirected to or opened in an iframe
      */
     addOAuthMethod(method) {
-        const url = `${this._parent.apiUrl}/v1/users/addoauthmethod?method=${method}&token=${this._parent.token}`;
+        const url = `${this._parent.apiUrl}/v1/users/addoauthmethod?method=${method}`;
         utils.assert(
             !!this._parent.token,
             url,

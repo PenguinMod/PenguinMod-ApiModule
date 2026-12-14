@@ -55,7 +55,7 @@ class PenguinModAPIMisc {
      * @returns {Promise<{TOS:number, guidelines:number, privacyPolicy:number}>} The dates policy documents were last read on this account.
      */
     async getLastPolicyRead() {
-        const url = `${this._parent.apiUrl}/v1/misc/getLastPolicyRead?token=${encodeURIComponent(this._parent.token)}`;
+        const url = `${this._parent.apiUrl}/v1/misc/getLastPolicyRead`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -89,9 +89,6 @@ class PenguinModAPIMisc {
             {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    token: this._parent.token,
-                }),
             },
             this._parent,
             utils.RequestType.JSON,
@@ -117,9 +114,6 @@ class PenguinModAPIMisc {
             {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    token: this._parent.token,
-                }),
             },
             this._parent,
             utils.RequestType.JSON,
@@ -145,9 +139,6 @@ class PenguinModAPIMisc {
             {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    token: this._parent.token,
-                }),
             },
             this._parent,
             utils.RequestType.JSON,
@@ -163,7 +154,7 @@ class PenguinModAPIMisc {
      * @returns {Promise<PenguinModTypes.ProfanityList>} The current profanity list.
      */
     async getProfanityList() {
-        const url = `${this._parent.apiUrl}/v1/misc/getProfanityList?token=${encodeURIComponent(this._parent.token)}`;
+        const url = `${this._parent.apiUrl}/v1/misc/getProfanityList`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -200,7 +191,6 @@ class PenguinModAPIMisc {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     types,
                 }),
             },
@@ -232,7 +222,6 @@ class PenguinModAPIMisc {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        token: this._parent.token,
                         json: newProfanityList,
                     }),
                 },

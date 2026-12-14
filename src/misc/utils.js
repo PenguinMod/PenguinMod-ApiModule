@@ -33,9 +33,13 @@ const RequestType = {
  */
 const doBasicRequest = (url, options, apiClass, requestType) => {
     if (!apiClass) throw new Error("Provide apiClass to doBasicRequest");
-    options = apiClass.injectOptions(options, url);
     if (!options) options = {};
     if (!options.headers) options.headers = {};
+    if (apiClass.token)
+        options.headers["Authorization"] = `Bearer ${apiClass.token}`;
+
+    // NOTE: PenguinMod-Tooling is enforced
+    options = apiClass.injectOptions(options, url);
     options.headers["PenguinMod-Tooling"] = "PenguinMod-ApiModule";
     
     return new Promise((resolve, reject) => {
@@ -97,9 +101,13 @@ const doBasicRequest = (url, options, apiClass, requestType) => {
  */
 const doFormDataRequest = async (url, options, formData, apiClass, requestType) => {
     if (!apiClass) throw new Error("Provide apiClass to doFormDataRequest");
-    options = apiClass.injectOptions(options, url);
     if (!options) options = {};
     if (!options.headers) options.headers = {};
+    if (apiClass.token)
+        options.headers["Authorization"] = `Bearer ${apiClass.token}`;
+
+    // NOTE: PenguinMod-Tooling is enforced
+    options = apiClass.injectOptions(options, url);
     options.headers["PenguinMod-Tooling"] = "PenguinMod-ApiModule";
 
     let axiosResponseType = null;

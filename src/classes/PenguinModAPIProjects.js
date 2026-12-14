@@ -97,7 +97,6 @@ class PenguinModAPIProjects {
      * @link https://projects.penguinmod.com/api/v1/projects/getprojects
      * @param {number?} page Determines which page of projects should be returned. If not provided, page will be 0.
      * @param {boolean?} reverse Whether or not to show oldest projects first. Default is false.
-     * @param {boolean?} login Whether or not to provide login info. Should be true for moderators who want to see unranked user's projects. Default is true.
      * @throws {PenguinModAPIError} Can also throw if viewing projects is disabled.
      * @returns {Promise<Array<PenguinModTypes.Project>>} An array of PenguinMod projects.
      */
@@ -111,9 +110,6 @@ class PenguinModAPIProjects {
             }
             if (typeof reverse === "boolean") {
                 url.searchParams.set("reverse", reverse);
-            }
-            if (login !== false && this._parent.token) {
-                url.searchParams.set("token", this._parent.token);
             }
             const json = await utils.doBasicRequest(
                 url.toString(),
@@ -131,7 +127,6 @@ class PenguinModAPIProjects {
      * @link https://projects.penguinmod.com/api/v1/projects/getprojectsbyauthor
      * @param {string} authorUsername The user to look at.
      * @param {number?} page Which page of projects to look at. If not provided, page will be 0.
-     * @param {boolean?} login Whether or not to provide login info. Should be true for moderators who want to see private user's projects. Default is true.
      * @throws {PenguinModAPIError}
      * @returns {Promise<Array<PenguinModTypes.Project>>} An array of PenguinMod projects.
      */
@@ -142,9 +137,6 @@ class PenguinModAPIProjects {
         url.searchParams.set("authorUsername", authorUsername);
         if (typeof page === "number") {
             url.searchParams.set("page", page);
-        }
-        if (login !== false && this._parent.token) {
-            url.searchParams.set("token", this._parent.token);
         }
         const json = await utils.doBasicRequest(
             url.toString(),
@@ -164,7 +156,7 @@ class PenguinModAPIProjects {
      * @returns {Promise<{hasLoved:boolean, hasVoted:boolean}>}
      */
     async getUserState(projectId) {
-        const url = `${this._parent.apiUrl}/v1/projects/getuserstatewrapper?projectId=${encodeURIComponent(projectId)}&token=${encodeURIComponent(this._parent.token)}`;
+        const url = `${this._parent.apiUrl}/v1/projects/getuserstatewrapper?projectId=${encodeURIComponent(projectId)}`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -192,7 +184,7 @@ class PenguinModAPIProjects {
      * @returns {Promise<boolean>}
      */
     async hasLoved(projectId) {
-        const url = `${this._parent.apiUrl}/v1/projects/hasLoved?projectID=${encodeURIComponent(projectId)}&token=${encodeURIComponent(this._parent.token)}`;
+        const url = `${this._parent.apiUrl}/v1/projects/hasLoved?projectID=${encodeURIComponent(projectId)}`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -220,7 +212,7 @@ class PenguinModAPIProjects {
      * @returns {Promise<boolean>}
      */
     async hasVoted(projectId) {
-        const url = `${this._parent.apiUrl}/v1/projects/hasVoted?projectID=${encodeURIComponent(projectId)}&token=${encodeURIComponent(this._parent.token)}`;
+        const url = `${this._parent.apiUrl}/v1/projects/hasVoted?projectID=${encodeURIComponent(projectId)}`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -251,7 +243,7 @@ class PenguinModAPIProjects {
      * @returns {Promise<boolean>}
      */
     async hasLovedAdmin(projectId, targetUsername) {
-        const url = `${this._parent.apiUrl}/v1/projects/hasLovedAdmin?projectID=${encodeURIComponent(projectId)}&token=${encodeURIComponent(this._parent.token)}&target=${encodeURIComponent(targetUsername)}`;
+        const url = `${this._parent.apiUrl}/v1/projects/hasLovedAdmin?projectID=${encodeURIComponent(projectId)}&target=${encodeURIComponent(targetUsername)}`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -281,7 +273,7 @@ class PenguinModAPIProjects {
      * @returns {Promise<boolean>}
      */
     async hasVotedAdmin(projectId, targetUsername) {
-        const url = `${this._parent.apiUrl}/v1/projects/hasVotedAdmin?projectID=${encodeURIComponent(projectId)}&token=${encodeURIComponent(this._parent.token)}&target=${encodeURIComponent(targetUsername)}`;
+        const url = `${this._parent.apiUrl}/v1/projects/hasVotedAdmin?projectID=${encodeURIComponent(projectId)}&target=${encodeURIComponent(targetUsername)}`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -312,7 +304,7 @@ class PenguinModAPIProjects {
      * @returns {Promise<Array<string>>}
      */
     async getWhoLoved(projectID, page) {
-        const url = `${this._parent.apiUrl}/v1/projects/getWhoLoved?projectID=${encodeURIComponent(projectID)}&token=${encodeURIComponent(this._parent.token)}&page=${encodeURIComponent(page)}`;
+        const url = `${this._parent.apiUrl}/v1/projects/getWhoLoved?projectID=${encodeURIComponent(projectID)}&page=${encodeURIComponent(page)}`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -338,7 +330,7 @@ class PenguinModAPIProjects {
      * @returns {Promise<Array<string>>}
      */
     async getWhoVoted(projectID, page) {
-        const url = `${this._parent.apiUrl}/v1/projects/getWhoVoted?projectID=${encodeURIComponent(projectID)}&token=${encodeURIComponent(this._parent.token)}&page=${encodeURIComponent(page)}`;
+        const url = `${this._parent.apiUrl}/v1/projects/getWhoVoted?projectID=${encodeURIComponent(projectID)}&page=${encodeURIComponent(page)}`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -379,7 +371,6 @@ class PenguinModAPIProjects {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     target,
                     newId,
                 }),
@@ -485,7 +476,6 @@ class PenguinModAPIProjects {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     toggle,
                 }),
             },
@@ -516,7 +506,6 @@ class PenguinModAPIProjects {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     toggle,
                 }),
             },
@@ -547,7 +536,6 @@ class PenguinModAPIProjects {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     project,
                 }),
             },
@@ -578,7 +566,6 @@ class PenguinModAPIProjects {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     project,
                 }),
             },
@@ -611,7 +598,6 @@ class PenguinModAPIProjects {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     project,
                     toggle: featured,
                 }),
@@ -645,7 +631,6 @@ class PenguinModAPIProjects {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     project,
                     toggle: featurable,
                 }),
@@ -666,7 +651,7 @@ class PenguinModAPIProjects {
      * @deprecated
      */
     async searchProjectsOld(query, type = "views", page = 0, reverse = false) {
-        const url = `${this._parent.apiUrl}/v1/projects/searchprojects?query=${query}&type=${type}&page=${page}&reverse=${reverse}&token=${this._parent.token}`;
+        const url = `${this._parent.apiUrl}/v1/projects/searchprojects?query=${query}&type=${type}&page=${page}&reverse=${reverse}`;
         return await utils.doBasicRequest(
             url,
             null,
@@ -698,7 +683,6 @@ class PenguinModAPIProjects {
         url.searchParams.set("include", query.include || "all-allowed");
         url.searchParams.set("page", query.page || 0);
         url.searchParams.set("page_size", query.pageSize || 0); // server will treat 0 as server default.
-        url.searchParams.set("token", this._parent.token);
         url.searchParams.set("includeTotal", includeTotal || false);
 
         return await utils.doBasicRequest(
@@ -838,8 +822,6 @@ class PenguinModAPIProjects {
         }
 
         const formData = new FormData();
-
-        formData.append("token", this._parent.token);
         formData.append("title", title);
         formData.append("instructions", instructions);
         formData.append("notes", notes);
@@ -933,9 +915,7 @@ class PenguinModAPIProjects {
         }
 
         const formData = new FormData();
-
         formData.append("projectID", projectID);
-        formData.append("token", this._parent.token);
         formData.append("title", title);
         formData.append("instructions", instructions);
         formData.append("notes", notes);
@@ -962,15 +942,11 @@ class PenguinModAPIProjects {
      * Gets the sections and information used to display the front page.
      * If logged in as a moderator, this will also include projects uploaded by unranked users.
      * @link https://projects.penguinmod.com/api/v1/projects/frontpage
-     * @param {boolean?} login Whether or not to provide login info. Should be true for moderators who want to see unranked user's projects. Default is true.
      * @throws {PenguinModAPIError}
      * @returns {Promise<PenguinModTypes.FrontPageResults>} The resulting sections and information for the front page.
      */
     async getFrontPage(login) {
         const url = new URL(`${this._parent.apiUrl}/v1/projects/frontpage`);
-        if (login !== false && this._parent.token) {
-            url.searchParams.set("token", this._parent.token);
-        }
         const json = await utils.doBasicRequest(
             url.toString(),
             null,
@@ -1020,7 +996,7 @@ class PenguinModAPIProjects {
      * @returns {Promise<Array<PenguinModTypes.Project>>}
      */
     async getMyProjects(page = 0) {
-        const url = `${this._parent.apiUrl}/v1/projects/getmyprojects?token=${this._parent.token}&page=${page}`;
+        const url = `${this._parent.apiUrl}/v1/projects/getmyprojects?page=${page}`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -1073,7 +1049,6 @@ class PenguinModAPIProjects {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     projectID,
                 }),
             },
@@ -1103,7 +1078,6 @@ class PenguinModAPIProjects {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     project: projectID,
                 }),
             },
@@ -1134,7 +1108,6 @@ class PenguinModAPIProjects {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     project: projectID,
                     message,
                 }),
@@ -1166,7 +1139,6 @@ class PenguinModAPIProjects {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     project: projectID,
                     message,
                 }),
@@ -1198,7 +1170,6 @@ class PenguinModAPIProjects {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    token: this._parent.token,
                     project: projectID,
                     reason,
                 }),
@@ -1216,7 +1187,7 @@ class PenguinModAPIProjects {
      * @returns {Promise<{project:ArrayBuffer, assets: Array<{id:string, buffer: ArrayBuffer}>}>}
      */
     async downloadHardReject(projectID) {
-        const url = `${this._parent.apiUrl}/v1/projects/downloadHardReject?token=${this._parent.token}&project=${projectID}`;
+        const url = `${this._parent.apiUrl}/v1/projects/downloadHardReject?project=${projectID}`;
         utils.assert(
             !!this._parent.token,
             url,

@@ -1039,16 +1039,10 @@ class PenguinModAPIUsers {
      * @returns {Promise<number>}
      */
     async getProjectCountOfUser(username) {
-        const url = `${this._parent.apiUrl}/v1/users/getprojectcountofuser`;
+        const url = `${this._parent.apiUrl}/v1/users/getprojectcountofuser?target=${encodeURIComponent(username)}`;
         const data = await utils.doBasicRequest(
             url,
-            {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    target: username,
-                }),
-            },
+            null,
             this._parent,
             utils.RequestType.JSON,
         );

@@ -99,7 +99,7 @@ class PenguinModAPIUsers {
      * @returns {Promise<boolean|null>} If blocking or not, null if not found
      */
     async hasBlocked(username) {
-        const url = `${this._parent.apiUrl}/v1/users/hasblocked?target=${encodeURIComponent(username)}`; 
+        const url = `${this._parent.apiUrl}/v1/users/hasblocked?target=${encodeURIComponent(username)}`;
         utils.assert(
             !!this._parent.token,
             url,
@@ -1531,7 +1531,7 @@ class PenguinModAPIUsers {
      * Makes a user either a moderator or an admin.
      * Requires token.
      * Only accessible on admin accounts.
-     * @link https://projects.penguinmod.com/api/v1/users/assignPossition
+     * @link https://projects.penguinmod.com/api/v1/users/assignPosition
      * @param {string} target The target user to update the position of.
      * @param {boolean} admin If true, promotes the user. If false, demotes the user. Must be provided.
      * @param {boolean} moderator If true, promotes the user. If false, demotes the user. Must be provided.
@@ -1539,7 +1539,7 @@ class PenguinModAPIUsers {
      * @returns {Promise<null>}
      */
     async assignPosition(target, admin, moderator) {
-        const url = `${this._parent.apiUrl}/v1/users/assignPossition`;
+        const url = `${this._parent.apiUrl}/v1/users/assignPosition`;
         utils.assert(
             !!this._parent.token,
             url,

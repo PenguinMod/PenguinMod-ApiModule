@@ -2060,24 +2060,65 @@ class PenguinModAPIUsers {
     }
 
     /**
-     * Gives a link that should be redirected to or opened in an iframe so that a user may
-     * add a password to their account using an OAuth method they have attached.
-     * Requires token.
-     * @param {"google"|"github"|"scratch"} method
-     * @returns {string} URL that should be redirected to or opened in an iframe
+     * Gets a OTT code (one time token code). Used for endpoints that require redirects but don't
+     * want to pass the token in the query params (because thats bad)
+     * @returns {Promise<string>} The code
      */
-    addPasswordWithOAuth(method) {
-        // TODO: should we return a link or redirect ourselves? the reason for returning
-        // a link is so the frontend may instead open an iframe instead of redirecting.
-        // (this is a todo for all of these oauth methods)
-        const url = `${this._parent.apiUrl}/v1/users/addpasswordtooauth?method=${method}`;
+    async getOTTCode() {
+        const url = `${this._parent.apiUrl}/v1/users/getottcode`;
         utils.assert(
             !!this._parent.token,
             url,
             "Reauthenticate",
             "No token is registered.",
         );
-        return url;
+        return (
+            await utils.doBasicRequest(
+                url,
+                null,
+                this._parent,
+                utils.RequestType.JSON,
+            )
+        ).code;
+    }
+
+    /**
+     * This is used when the backend redirects, usually from some login method, and needs to give the
+     * frontend a token. we can't pass in query params (unsafe), so we give a temporary code instead.
+     * @param {string} code The OTT code
+     * @returns {Promise<{token: string, username: string}>}
+     */
+    async getTokenFromOTTCode(code) {
+        // putting the code here is fine bc the code is invalidated after usage
+        const url = `${this._parent.apiUrl}/v1/users/gettokenfromonetimecode?code=${code}`;
+        utils.assert(
+            !!this._parent.token,
+            url,
+            "Reauthenticate",
+            "No token is registered.",
+        );
+        return await utils.doBasicRequest(
+            url,
+            null,
+            this._parent,
+            utils.RequestType.JSON,
+        );
+    }
+
+    /**
+     * Gives a link that should be redirected to or opened in an iframe so that a user may
+     * add a password to their account using an OAuth method they have attached.
+     * Requires token.
+     * @param {"google"|"github"|"scratch"} method
+     * @returns {Promise<string>} URL that should be redirected to or opened in an iframe
+     */
+    async addPasswordWithOAuth(method) {
+        // TODO: should we return a link or redirect ourselves? the reason for returning
+        // a link is so the frontend may instead open an iframe instead of redirecting.
+        // (this is a todo for all of these oauth methods)
+
+        const ott_code = await this.getOTTCode();
+        return `${this._parent.apiUrl}/v1/users/addpasswordtooauth?method=${method}&code=${ott_code}`;
     }
 
     /**
@@ -2088,7 +2129,7 @@ class PenguinModAPIUsers {
      * @param {string} new_password The password to be added to the account
      * @returns {Promise<string>} The new token
      */
-    addPasswordWithOAuthFinal(method, access_token, new_password) {
+    async addPasswordWithOAuthFinal(method, access_token, new_password) {
         let url = `${this._parent.apiUrl}/v1/users/`;
         switch (method) {
             case "google":
@@ -2109,27 +2150,35 @@ class PenguinModAPIUsers {
                 );
         }
 
-        url += `?at=${access_token}&password=${new_password}`;
-
-        return url;
+        return (
+            await utils.doBasicRequest(
+                url,
+                {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        at: access_token,
+                        password: new_password,
+                    }),
+                },
+                this._parent,
+                utils.RequestType.JSON,
+            )
+        ).token;
     }
+
+    // TODO: these oauth methods should validate the method being passed
 
     /**
      * Gives a link that should be redirected to or opened in an iframe so that a user may
      * add an oauth method to their account.
      * Requires token.
      * @param {"google"|"github"|"scratch"} method
-     * @returns {string} URL that should be redirected to or opened in an iframe
+     * @returns {Promise<string>} URL that should be redirected to or opened in an iframe
      */
-    addOAuthMethod(method) {
-        const url = `${this._parent.apiUrl}/v1/users/addoauthmethod?method=${method}`;
-        utils.assert(
-            !!this._parent.token,
-            url,
-            "Reauthenticate",
-            "No token is registered.",
-        );
-        return url;
+    async addOAuthMethod(method) {
+        const ott_code = await this.getOTTCode();
+        return `${this._parent.apiUrl}/v1/users/addoauthmethod?method=${method}&code=${ott_code}`;
     }
 
     /**
@@ -2139,8 +2188,7 @@ class PenguinModAPIUsers {
      * @returns {string} URL that should be redirected to or opened in an iframe
      */
     createAccountWithOAuth(method) {
-        const url = `${this._parent.apiUrl}/v1/users/createoauthaccount?method=${method}`;
-        return url;
+        return `${this._parent.apiUrl}/v1/users/createoauthaccount?method=${method}`;
     }
 
     /**
@@ -2150,8 +2198,7 @@ class PenguinModAPIUsers {
      * @returns {string} URL that should be redirected to or opened in an iframe
      */
     loginWithOAuth(method) {
-        const url = `${this._parent.apiUrl}/v1/users/createoauthaccount?method=${method}`;
-        return url;
+        return `${this._parent.apiUrl}/v1/users/createoauthaccount?method=${method}`;
     }
 }
 
